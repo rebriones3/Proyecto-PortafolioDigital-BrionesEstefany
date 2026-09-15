@@ -673,9 +673,20 @@ body.js-ready [data-reveal].is-visible {
   box-shadow: var(--shadow);
 }
 
-.gallery-carousel .carousel-item img {
-  height: 460px;
-  object-fit: cover;
+.gallery-carousel .carousel-inner {
+  height: 500px; /* Ajustá este valor a tu gusto */
+}
+
+.gallery-carousel .carousel-item {
+  height: 100%;
+}
+
+.gallery-carousel .carousel-item img,
+.gallery-carousel .carousel-item video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* recorta la imagen/video para llenar el espacio sin deformar */
+  object-position: center; /* centra el recorte */
 }
 
 @media (max-width: 760px) {
