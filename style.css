@@ -689,6 +689,7 @@ body.js-ready [data-reveal].is-visible {
   object-position: center; /* centra el recorte */
 }
 
+
 @media (max-width: 760px) {
   .gallery-carousel .carousel-item img {
     height: 320px;
