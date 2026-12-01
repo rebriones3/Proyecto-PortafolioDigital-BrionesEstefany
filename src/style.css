@@ -1,0 +1,144 @@
+/* ==========================================================================
+   PORTAFOLIO — RUTH ESTEFANY BRIONES
+   Tailwind CSS v4: casi todo el diseño está en las clases del HTML.
+   Aquí solo van los colores, las fuentes y algunos componentes reutilizables.
+   ========================================================================== */
+
+@import "tailwindcss";
+
+/* El modo oscuro se activa con la clase "dark" en <html> (botón 🌙) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------- Colores y fuentes (generan clases como bg-rosa-600, font-titulo) ---------- */
+@theme {
+  --font-titulo: "Fraunces", serif;
+  --font-sans: "Work Sans", system-ui, sans-serif;
+
+  --color-rosa-50: #fff6f4;
+  --color-rosa-100: #fbe3e7;
+  --color-rosa-200: #f6c9d3;
+  --color-rosa-300: #f0a8be;
+  --color-rosa-600: #c9457c;
+  --color-rosa-700: #a8285f;
+  --color-dorado: #f1c77e;
+  --color-vino: #3b2a30;
+
+  /* Colores "con significado": cambian solos en modo oscuro */
+  --color-fondo: #fff6f4;
+  --color-fondo-alt: #fbe3e7;
+  --color-papel: #fffdfc;
+  --color-tinta: #3b2a30;
+  --color-tinta-suave: #7a5d64;
+  --color-acento: #a8285f;
+  --color-borde: #f6c9d3;
+
+  --shadow-suave: 0 20px 40px -20px rgb(169 50 100 / 0.25);
+  --shadow-card: 0 12px 24px -18px rgb(169 50 100 / 0.35);
+}
+
+/* Modo oscuro: solo cambiamos los colores con significado */
+.dark {
+  --color-fondo: #1b1316;
+  --color-fondo-alt: #241a1e;
+  --color-papel: #2c2025;
+  --color-tinta: #f8eaee;
+  --color-tinta-suave: #c9aeb6;
+  --color-acento: #f0a8be;
+  --color-borde: #4a3640;
+  --shadow-suave: 0 20px 40px -20px rgb(0 0 0 / 0.6);
+  --shadow-card: 0 12px 24px -18px rgb(0 0 0 / 0.7);
+  color-scheme: dark;
+}
+
+/* ---------- Base ---------- */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem; /* para que el menú fijo no tape los títulos */
+  }
+  body {
+    @apply bg-fondo text-tinta font-sans leading-relaxed antialiased transition-colors duration-300;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-titulo font-semibold leading-tight tracking-tight;
+  }
+  :focus-visible {
+    @apply outline-3 outline-offset-3 outline-acento;
+  }
+}
+
+/* ---------- Componentes reutilizables ---------- */
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
+  }
+  .seccion {
+    @apply py-20 md:py-24;
+  }
+  .eyebrow {
+    @apply mb-4 inline-flex items-center gap-2.5 text-xs font-semibold tracking-[0.14em] text-acento uppercase;
+  }
+  .eyebrow svg {
+    @apply size-4 shrink-0 fill-rosa-600;
+  }
+  .titulo-seccion {
+    @apply text-3xl md:text-4xl lg:text-[2.6rem];
+  }
+  .btn {
+    @apply inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-[0.95rem] font-semibold transition hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0;
+  }
+  .btn-primary {
+    @apply bg-acento text-fondo shadow-suave;
+  }
+  .btn-ghost {
+    @apply border-[1.5px] border-rosa-300 text-acento hover:bg-fondo-alt;
+  }
+  .card {
+    @apply rounded-3xl bg-papel shadow-card;
+  }
+}
+
+/* ---------- Animación al hacer scroll ----------
+   Navegadores modernos: animación ligada al scroll, solo con CSS (sin JS).
+   Navegadores sin soporte: main.js usa IntersectionObserver como respaldo. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    [data-reveal] {
+      animation: aparecer linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+  .js-reveal [data-reveal] {
+    opacity: 0;
+    translate: 0 24px;
+    transition:
+      opacity 0.7s ease,
+      translate 0.7s ease;
+  }
+  .js-reveal [data-reveal].visible {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    translate: 0 32px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* Carrusel: ocultar la barra de scroll horizontal */
+.sin-scrollbar {
+  scrollbar-width: none;
+}
+.sin-scrollbar::-webkit-scrollbar {
+  display: none;
+}

@@ -1,0 +1,7 @@
+# Librerías instaladas por npm (se recrean con "npm install")
+node_modules/
+# Versión compilada que genera Vite (se crea con "npm run build")
+dist/
+.DS_Store
+Thumbs.db
+originales/

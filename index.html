@@ -3,155 +3,227 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Ruth Briones · Portafolio</title>
+    <title>Ruth Estefany Briones · Portafolio</title>
+    <meta
+      name="description"
+      content="Portafolio personal de Ruth Estefany Briones Moreira, estudiante de Ingeniería en Tecnologías de la Información."
+    />
+    <!-- Vista previa al compartir el enlace (WhatsApp, Facebook, etc.) -->
+    <meta property="og:title" content="Ruth Estefany Briones · Portafolio" />
+    <meta
+      property="og:description"
+      content="Futura ingeniera en TI apasionada por el diseño, la tecnología y la creatividad."
+    />
+    <meta property="og:image" content="/img/estefi.webp" />
+    <meta name="theme-color" content="#a8285f" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23C9457C' d='M12 21s-7-4.35-9.5-8.5C.5 8.5 3 4 7 4c2 0 4 1.2 5 3 1-1.8 3-3 5-3 4 0 6.5 4.5 4.5 8.5C19 16.65 12 21 12 21z'/%3E%3C/svg%3E"
+    />
+
+    <!-- Aplica el modo oscuro antes de pintar la página (evita un "parpadeo" blanco) -->
+    <script>
+      try {
+        const tema = localStorage.getItem("tema");
+        if (tema === "oscuro" || (!tema && matchMedia("(prefers-color-scheme: dark)").matches)) {
+          document.documentElement.classList.add("dark");
+        }
+      } catch {}
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,500&family=Work+Sans:wght@300;400;500;600&display=swap"
       rel="stylesheet"
     />
-    <!-- Bootstrap: solo se usa para el carrusel de fotos de la sección Galería -->
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
-      crossorigin="anonymous"
-    />
-    <link rel="stylesheet" href="style.css" />
-
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css"
-    />
-    <!-- Estilos CSS de Toastify (necesarios para que se vean los toasts) -->
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
-    />
-    <!-- Estilos CSS de Animate.css (para animaciones) -->
+    <link rel="preload" as="image" href="/img/estefi.webp" />
+    <script type="module" src="/src/main.js"></script>
   </head>
   <body>
-    <header class="site-header">
-      <div class="wrap">
-        <a href="#inicio" class="brand" aria-label="Ir al inicio">
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path
-              d="M12 21s-7-4.35-9.5-8.5C.5 8.5 3 4 7 4c2 0 4 1.2 5 3 1-1.8 3-3 5-3 4 0 6.5 4.5 4.5 8.5C19 16.65 12 21 12 21z"
-              fill="#C9457C"
-            />
+    <!-- Ícono del corazón: se dibuja una vez y se reutiliza con <use href="#corazon"> -->
+    <svg width="0" height="0" class="absolute" aria-hidden="true">
+      <symbol id="corazon" viewBox="0 0 24 24">
+        <path
+          d="M12 21s-7-4.35-9.5-8.5C.5 8.5 3 4 7 4c2 0 4 1.2 5 3 1-1.8 3-3 5-3 4 0 6.5 4.5 4.5 8.5C19 16.65 12 21 12 21z"
+        />
+      </symbol>
+    </svg>
+
+    <a
+      href="#contenido"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-full focus:bg-papel focus:px-4 focus:py-2"
+      >Saltar al contenido</a
+    >
+
+    <!-- ===================== MENÚ ===================== -->
+    <header
+      class="sticky top-0 z-50 border-b border-borde/60 bg-fondo/80 backdrop-blur-md"
+    >
+      <div class="wrap flex items-center justify-between gap-4 py-4">
+        <a
+          href="#inicio"
+          class="flex items-center gap-2 font-titulo text-lg font-semibold"
+        >
+          <svg class="size-5 fill-rosa-600" aria-hidden="true">
+            <use href="#corazon" />
           </svg>
           Estefany Briones
         </a>
-        <button
-          class="nav-toggle"
-          aria-label="Abrir menú"
-          aria-expanded="false"
-          aria-controls="menu-principal"
-        >
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-          >
-            <path d="M3 6h18M3 12h18M3 18h18" />
-          </svg>
-        </button>
+
         <nav
-          class="main-nav"
           id="menu-principal"
           aria-label="Navegación principal"
+          class="pointer-events-none fixed inset-x-4 top-18 -translate-y-3 rounded-3xl bg-papel p-5 opacity-0 shadow-suave transition duration-200 data-[abierto]:pointer-events-auto data-[abierto]:translate-y-0 data-[abierto]:opacity-100 lg:pointer-events-auto lg:static lg:translate-y-0 lg:bg-transparent lg:p-0 lg:opacity-100 lg:shadow-none"
         >
-          <ul>
-            <li><a href="#sobre-mi">Sobre mí</a></li>
-            <li><a href="#galeria">Galería</a></li>
-            <li><a href="#hobbies">Hobbies</a></li>
-            <li><a href="#vida-activa">Vida activa</a></li>
-            <li><a href="#fe-musica">Fe &amp; música</a></li>
-            <li><a href="#mi-versiculo">Mi versículo</a></li>
-            <li><a href="#tiempo-libre">Tiempo libre</a></li>
-            <li><a href="#contacto">Contacto</a></li>
+          <ul
+            class="flex flex-col gap-4 text-[0.92rem] font-medium text-tinta-suave lg:flex-row lg:gap-7"
+          >
+            <li><a class="hover:text-acento" href="#sobre-mi">Sobre mí</a></li>
+            <li><a class="hover:text-acento" href="#galeria">Galería</a></li>
+            <li>
+              <a class="hover:text-acento" href="#conocimientos">Conocimientos</a>
+            </li>
+            <li><a class="hover:text-acento" href="#fe-musica">Fe &amp; música</a></li>
+            <li>
+              <a class="hover:text-acento" href="#tiempo-libre">Tiempo libre</a>
+            </li>
+            <li><a class="hover:text-acento" href="#contacto">Contacto</a></li>
           </ul>
         </nav>
+
+        <div class="flex items-center gap-2">
+          <button
+            id="boton-tema"
+            type="button"
+            class="grid size-10 place-items-center rounded-full border border-borde bg-papel text-lg transition hover:scale-105"
+            aria-label="Cambiar a modo oscuro"
+          >
+            <span class="dark:hidden" aria-hidden="true">🌙</span>
+            <span class="hidden dark:inline" aria-hidden="true">☀️</span>
+          </button>
+          <button
+            id="boton-menu"
+            type="button"
+            class="grid size-10 place-items-center rounded-full border border-borde bg-papel lg:hidden"
+            aria-label="Abrir menú"
+            aria-expanded="false"
+            aria-controls="menu-principal"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              class="size-5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <path d="M3 6h18M3 12h18M3 18h18" />
+            </svg>
+          </button>
+        </div>
       </div>
     </header>
 
-    <main id="inicio">
-      <!-- HERO -->
-      <section class="hero" aria-labelledby="hero-title">
-        <span class="blob blob--a" aria-hidden="true"></span>
-        <span class="blob blob--b" aria-hidden="true"></span>
-        <div class="wrap">
-          <div class="hero-copy">
+    <main id="contenido">
+      <!-- ===================== PORTADA ===================== -->
+      <section
+        id="inicio"
+        class="relative overflow-hidden pt-14 pb-24 md:pt-20 md:pb-28"
+        aria-labelledby="hero-title"
+      >
+        <span
+          class="absolute -top-40 -right-32 size-[420px] rounded-full bg-radial-[at_30%_30%] from-rosa-200 to-rosa-300 opacity-70 blur-[2px] dark:opacity-25"
+          aria-hidden="true"
+        ></span>
+        <span
+          class="absolute -bottom-16 -left-16 size-52 rounded-full bg-radial-[at_30%_30%] from-dorado to-rosa-200 opacity-60 dark:opacity-20"
+          aria-hidden="true"
+        ></span>
+
+        <div
+          class="wrap relative grid items-center gap-12 text-center md:grid-cols-[1.1fr_0.9fr] md:text-left"
+        >
+          <div>
             <span class="eyebrow">
-              <svg viewBox="0 0 24 24" fill="#C9457C" aria-hidden="true">
-                <path
-                  d="M12 21s-7-4.35-9.5-8.5C.5 8.5 3 4 7 4c2 0 4 1.2 5 3 1-1.8 3-3 5-3 4 0 6.5 4.5 4.5 8.5C19 16.65 12 21 12 21z"
-                />
-              </svg>
+              <svg aria-hidden="true"><use href="#corazon" /></svg>
               Portafolio personal
             </span>
-            <h1 id="hero-title">Ruth Estefany <em>Briones Moreira</em></h1>
-            <p class="role">
-              Estudiante de Ingeniería en Tecnologias de la Información
+            <h1 id="hero-title" class="mb-5 text-[2.5rem] md:text-6xl">
+              Ruth Estefany
+              <em class="text-acento">Briones Moreira</em>
+            </h1>
+            <p
+              class="mx-auto mb-8 max-w-[46ch] text-lg text-tinta-suave md:mx-0"
+            >
+              Estudiante de Ingeniería en Tecnologías de la Información
               apasionada por el diseño, la tecnología y la creatividad. Aquí
               encontrarás un poco de mi mundo: mis hobbies, mi fe y todo lo que
               me inspira.
             </p>
-            <div class="hero-actions">
+            <div class="flex flex-wrap justify-center gap-4 md:justify-start">
               <a class="btn btn-primary" href="#sobre-mi">Conóceme</a>
               <a class="btn btn-ghost" href="#contacto">Escríbeme</a>
             </div>
           </div>
-          <figure class="hero-figure">
-            <div class="frame">
+
+          <figure class="relative mx-auto h-[380px] w-[300px] max-md:-order-1 sm:w-[320px]">
+            <div
+              class="size-full overflow-hidden rounded-[60%_40%_55%_45%/55%_45%_55%_45%] bg-linear-160 from-rosa-200 via-rosa-300 to-dorado shadow-suave"
+            >
               <img
-                src="img/estefi3.png"
-                alt="Ruth Briones sonriendo, con cabello suelto y fondo neutro"
+                src="/img/estefi.webp"
+                alt="Ruth Estefany Briones sonriendo, con cabello suelto"
+                width="900"
+                height="1069"
+                fetchpriority="high"
+                class="size-full object-cover"
               />
             </div>
-            <figcaption>💻 Futura Ingeniera</figcaption>
+            <figcaption
+              class="absolute -right-2 -bottom-3 rounded-full bg-papel px-4 py-2.5 text-sm font-semibold shadow-suave"
+            >
+              💻 Futura ingeniera
+            </figcaption>
           </figure>
         </div>
       </section>
 
-      <!-- MI VERSICULO (sección nueva) -->
-      <section id="mi-versiculo" aria-labelledby="versiculo-title">
+      <!-- ===================== VERSÍCULO ===================== -->
+      <section id="mi-versiculo" class="pb-20" aria-labelledby="versiculo-title">
         <div class="wrap">
-          <div class="verse-card" data-reveal>
-            <span class="eyebrow"
-              ><svg viewBox="0 0 24 24" fill="#C9457C" aria-hidden="true">
-                <path
-                  d="M12 21s-7-4.35-9.5-8.5C.5 8.5 3 4 7 4c2 0 4 1.2 5 3 1-1.8 3-3 5-3 4 0 6.5 4.5 4.5 8.5C19 16.65 12 21 12 21z"
-                /></svg
-              >Mi versículo lema</span
-            >
-
-            <blockquote class="verse-quote">
-              <p>
+          <div
+            class="card mx-auto max-w-3xl rounded-[40px] px-6 py-12 text-center shadow-suave sm:px-12 sm:py-16"
+            data-reveal
+          >
+            <span class="eyebrow justify-center" id="versiculo-title">
+              <svg aria-hidden="true"><use href="#corazon" /></svg>
+              Mi versículo lema
+            </span>
+            <span class="block font-titulo text-6xl leading-none text-dorado" aria-hidden="true">“</span>
+            <blockquote>
+              <p class="font-titulo text-xl leading-normal italic sm:text-2xl">
                 Bástate mi gracia; porque mi poder se perfecciona en la
                 debilidad. Por tanto, de buena gana me gloriaré más bien en mis
                 debilidades, para que repose sobre mí el poder de Cristo.
               </p>
-              <footer>2 Corintios 12:9</footer>
+              <footer class="mt-5 text-sm font-semibold text-acento">
+                2 Corintios 12:9
+              </footer>
             </blockquote>
           </div>
         </div>
       </section>
 
-      <!-- SOBRE MI -->
-      <section id="sobre-mi" aria-labelledby="sobre-mi-title">
+      <!-- ===================== SOBRE MÍ ===================== -->
+      <section id="sobre-mi" class="seccion bg-fondo-alt" aria-labelledby="sobre-mi-title">
         <div class="wrap">
-          <div class="section-head" data-reveal>
-            <span class="eyebrow"
-              ><svg viewBox="0 0 24 24" fill="#C9457C" aria-hidden="true">
-                <path
-                  d="M12 21s-7-4.35-9.5-8.5C.5 8.5 3 4 7 4c2 0 4 1.2 5 3 1-1.8 3-3 5-3 4 0 6.5 4.5 4.5 8.5C19 16.65 12 21 12 21z"
-                /></svg
-              >Sobre mí</span
-            >
-            <h2 id="sobre-mi-title">Lo que me mueve</h2>
-            <p>
+          <div class="mb-14 max-w-[60ch]" data-reveal>
+            <span class="eyebrow">
+              <svg aria-hidden="true"><use href="#corazon" /></svg>Sobre mí
+            </span>
+            <h2 id="sobre-mi-title" class="titulo-seccion">Lo que me mueve</h2>
+            <p class="mt-4 text-tinta-suave">
               Me gusta el diseño, el desarrollo web, la fotografía y viajar.
               También disfruto servir a Dios, porque es una parte muy importante
               de mi vida. Siempre estoy aprendiendo cosas nuevas y buscando
@@ -159,30 +231,31 @@
             </p>
           </div>
 
-          <ul class="about-grid" data-reveal>
-            <li class="interest-card">
-              <div class="ico">🎨</div>
-              <h3>Diseño y Edicion</h3>
+          <!-- Para agregar un interés: copia un <li> completo -->
+          <ul class="grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-5" data-reveal>
+            <li class="card px-4 py-7 text-center transition hover:-translate-y-1.5">
+              <div class="mb-2.5 text-4xl" aria-hidden="true">🎨</div>
+              <h3 class="font-sans text-base font-semibold">Diseño y edición</h3>
             </li>
-            <li class="interest-card">
-              <div class="ico">🌐</div>
-              <h3>Desarrollo web</h3>
+            <li class="card px-4 py-7 text-center transition hover:-translate-y-1.5">
+              <div class="mb-2.5 text-4xl" aria-hidden="true">🌐</div>
+              <h3 class="font-sans text-base font-semibold">Desarrollo web</h3>
             </li>
-            <li class="interest-card">
-              <div class="ico">📸</div>
-              <h3>Fotografía</h3>
+            <li class="card px-4 py-7 text-center transition hover:-translate-y-1.5">
+              <div class="mb-2.5 text-4xl" aria-hidden="true">📸</div>
+              <h3 class="font-sans text-base font-semibold">Fotografía</h3>
             </li>
-            <li class="interest-card">
-              <div class="ico">🗺️</div>
-              <h3>Viajes</h3>
+            <li class="card px-4 py-7 text-center transition hover:-translate-y-1.5">
+              <div class="mb-2.5 text-4xl" aria-hidden="true">🗺️</div>
+              <h3 class="font-sans text-base font-semibold">Viajes</h3>
             </li>
-            <li class="interest-card">
-              <div class="ico">🙏</div>
-              <h3>Servicio a Dios</h3>
+            <li class="card col-span-2 px-4 py-7 text-center transition hover:-translate-y-1.5 sm:col-span-1">
+              <div class="mb-2.5 text-4xl" aria-hidden="true">🙏</div>
+              <h3 class="font-sans text-base font-semibold">Servicio a Dios</h3>
             </li>
           </ul>
 
-          <p class="about-text" data-reveal>
+          <p class="mt-11 max-w-[68ch] text-lg text-tinta-suave" data-reveal>
             Me considero una persona creativa, responsable y siempre con ganas
             de aprender. Disfruto asumir nuevos retos y seguir desarrollando
             habilidades que me ayuden a crecer tanto en lo personal como en lo
@@ -191,404 +264,259 @@
         </div>
       </section>
 
-      <!-- GALERIA (sección nueva: carrusel de fotos con Bootstrap) -->
-      <section id="galeria" aria-labelledby="galeria-title">
+      <!-- ===================== GALERÍA ===================== -->
+      <section id="galeria" class="seccion" aria-labelledby="galeria-title">
         <div class="wrap">
-          <div class="section-head" data-reveal>
-            <span class="eyebrow"
-              ><svg viewBox="0 0 24 24" fill="#C9457C" aria-hidden="true">
-                <path
-                  d="M12 21s-7-4.35-9.5-8.5C.5 8.5 3 4 7 4c2 0 4 1.2 5 3 1-1.8 3-3 5-3 4 0 6.5 4.5 4.5 8.5C19 16.65 12 21 12 21z"
-                /></svg
-              >Galería</span
-            >
-            <h2 id="galeria-title">Un vistazo a mi mundo</h2>
-            <p>Algunos momentos que me representan.</p>
+          <div class="mb-14 max-w-[60ch]" data-reveal>
+            <span class="eyebrow">
+              <svg aria-hidden="true"><use href="#corazon" /></svg>Galería
+            </span>
+            <h2 id="galeria-title" class="titulo-seccion">Un vistazo a mi mundo</h2>
+            <p class="mt-4 text-tinta-suave">Algunos momentos que me representan.</p>
           </div>
 
           <!--
-           CARRUSEL DE FOTOS
+            CARRUSEL HECHO A MANO (sin Bootstrap)
+            Usa "scroll-snap" de CSS: se puede deslizar con el dedo o el mouse.
+            Para agregar una foto: copia un <li> completo y cambia src, alt y textos.
           -->
           <div
-            id="carouselRuth"
-            class="carousel slide gallery-carousel"
+            class="relative overflow-hidden rounded-[40px] shadow-suave"
+            data-carrusel
+            role="region"
+            aria-roledescription="carrusel"
+            aria-label="Fotos y videos de Estefany"
             data-reveal
           >
-            <div class="carousel-indicators">
-              <button
-                type="button"
-                data-bs-target="#carouselRuth"
-                data-bs-slide-to="0"
-                class="active"
-                aria-current="true"
-                aria-label="Foto 1"
-              ></button>
-              <button
-                type="button"
-                data-bs-target="#carouselRuth"
-                data-bs-slide-to="1"
-                aria-label="Foto 2"
-              ></button>
-
-              <button
-                type="button"
-                data-bs-target="#carouselRuth"
-                data-bs-slide-to="2"
-                aria-label="Foto 3"
-              ></button>
-              <button
-                type="button"
-                data-bs-target="#carouselRuth"
-                data-bs-slide-to="3"
-                aria-label="Foto 4"
-              ></button>
-              <button
-                type="button"
-                data-bs-target="#carouselRuth"
-                data-bs-slide-to="4"
-                aria-label="Video 1"
-              ></button>
-              <button
-                type="button"
-                data-bs-target="#carouselRuth"
-                data-bs-slide-to="5"
-                aria-label="Video 2"
-              ></button>
-            </div>
-            <div class="carousel-inner">
-              <div class="carousel-item active">
-                <img
-                  src="img/IMG_2973.JPG.jpeg"
-                  class="d-block w-100"
-                  alt="Foto de Ruth Briones 1"
-                />
-                <div class="carousel-caption d-none d-md-block">
-                  <h5>Equipo de Comunicaciones</h5>
-                  <p>Convencion Nacional - IeanJesus 2025.</p>
-                </div>
-              </div>
-              <div class="carousel-item">
-                <img
-                  src="img/IMG_7482.JPG.jpeg"
-                  class="d-block w-100"
-                  alt="Foto de Ruth Briones 2"
-                />
-                <div class="carousel-caption d-none d-md-block">
-                  <h5>De viaje</h5>
-                  <p>Explorando lugares nuevos, cámara en mano.</p>
-                </div>
-              </div>
-
-              <div class="carousel-item">
-                <img
-                  src="img/IMG_6324.jpg"
-                  class="d-block w-100"
-                  alt="Foto de Ruth Briones 4"
-                />
-                <div class="carousel-caption d-none d-md-block">
-                  <h5>Editando Videos</h5>
-                  <p>Convencion Distrito 12 - IeanJesus 2026.</p>
-                </div>
-              </div>
-
-              <div class="carousel-item">
-                <img
-                  src="img/IMG_6712.JPG.jpeg"
-                  class="d-block w-100"
-                  alt="Foto de Ruth Briones 5"
-                />
-                <div class="carousel-caption d-none d-md-block">
-                  <h5>Equipo de Comunicaciones</h5>
-                  <p>Convencion Distrito 12 - IeanJesus 2026.</p>
-                </div>
-              </div>
-              <div class="carousel-item">
-                <video
-                  src="videos/camara.MP4"
-                  class="d-block w-100"
-                  loop
-                  autoplay
-                  muted
-                  playsinline
-                ></video>
-                <div class="carousel-caption d-none d-md-block">
-                  <h5>Capturando Momentos</h5>
-                  <p>Convencion Nacional - IeanJesus 2025.</p>
-                </div>
-              </div>
-
-              <div class="carousel-item">
-                <video
-                  src="videos/IMG_1860.mp4"
-                  class="d-block w-100"
-                  loop
-                  autoplay
-                  muted
-                  playsinline
-                ></video>
-                <div class="carousel-caption d-none d-md-block">
-                  <h5>Con mis amigos</h5>
-                  <p>Comunicadores puertolimonenses.</p>
-                </div>
-              </div>
-            </div>
-
-            <button
-              class="carousel-control-prev"
-              type="button"
-              data-bs-target="#carouselRuth"
-              data-bs-slide="prev"
+            <ul
+              class="sin-scrollbar flex h-[340px] snap-x snap-mandatory overflow-x-auto scroll-smooth md:h-[520px]"
+              data-pista
             >
-              <span
-                class="carousel-control-prev-icon"
-                aria-hidden="true"
-              ></span>
-              <span class="visually-hidden">Anterior</span>
-            </button>
-            <button
-              class="carousel-control-next"
-              type="button"
-              data-bs-target="#carouselRuth"
-              data-bs-slide="next"
-            >
-              <span
-                class="carousel-control-next-icon"
-                aria-hidden="true"
-              ></span>
-              <span class="visually-hidden">Siguiente</span>
-            </button>
+              <li class="relative w-full shrink-0 snap-center" aria-label="1 de 6">
+                <img src="/img/comunicaciones-nacional.webp" alt="Estefany con el equipo de comunicaciones en la Convención Nacional" class="size-full object-cover" loading="lazy" />
+                <div class="absolute inset-x-4 bottom-12 mx-auto max-w-md rounded-3xl bg-vino/60 px-5 py-3 text-center text-white backdrop-blur-sm">
+                  <h3 class="text-lg">Equipo de Comunicaciones</h3>
+                  <p class="text-sm opacity-90">Convención Nacional · IeanJesus 2025</p>
+                </div>
+              </li>
+              <li class="relative w-full shrink-0 snap-center" aria-label="2 de 6">
+                <img src="/img/de-viaje.webp" alt="Estefany de viaje" class="size-full object-cover" loading="lazy" />
+                <div class="absolute inset-x-4 bottom-12 mx-auto max-w-md rounded-3xl bg-vino/60 px-5 py-3 text-center text-white backdrop-blur-sm">
+                  <h3 class="text-lg">De viaje</h3>
+                  <p class="text-sm opacity-90">Explorando lugares nuevos, cámara en mano.</p>
+                </div>
+              </li>
+              <li class="relative w-full shrink-0 snap-center" aria-label="3 de 6">
+                <img src="/img/editando-videos.webp" alt="Estefany editando videos en la computadora" class="size-full object-cover" loading="lazy" />
+                <div class="absolute inset-x-4 bottom-12 mx-auto max-w-md rounded-3xl bg-vino/60 px-5 py-3 text-center text-white backdrop-blur-sm">
+                  <h3 class="text-lg">Editando videos</h3>
+                  <p class="text-sm opacity-90">Convención Distrito 12 · IeanJesus 2026</p>
+                </div>
+              </li>
+              <li class="relative w-full shrink-0 snap-center" aria-label="4 de 6">
+                <img src="/img/comunicaciones-distrito.webp" alt="Estefany con el equipo de comunicaciones en la Convención Distrito 12" class="size-full object-cover" loading="lazy" />
+                <div class="absolute inset-x-4 bottom-12 mx-auto max-w-md rounded-3xl bg-vino/60 px-5 py-3 text-center text-white backdrop-blur-sm">
+                  <h3 class="text-lg">Equipo de Comunicaciones</h3>
+                  <p class="text-sm opacity-90">Convención Distrito 12 · IeanJesus 2026</p>
+                </div>
+              </li>
+              <li class="relative w-full shrink-0 snap-center" aria-label="5 de 6">
+                <!-- preload="none": el video solo se descarga cuando llegas a él -->
+                <video src="/videos/camara.mp4" class="size-full object-cover" loop muted playsinline preload="none" aria-label="Video de Estefany capturando momentos con la cámara"></video>
+                <div class="absolute inset-x-4 bottom-12 mx-auto max-w-md rounded-3xl bg-vino/60 px-5 py-3 text-center text-white backdrop-blur-sm">
+                  <h3 class="text-lg">Capturando momentos</h3>
+                  <p class="text-sm opacity-90">Convención Nacional · IeanJesus 2025</p>
+                </div>
+              </li>
+              <li class="relative w-full shrink-0 snap-center" aria-label="6 de 6">
+                <video src="/videos/amigos.mp4" class="size-full object-cover" loop muted playsinline preload="none" aria-label="Video de Estefany con sus amigos comunicadores"></video>
+                <div class="absolute inset-x-4 bottom-12 mx-auto max-w-md rounded-3xl bg-vino/60 px-5 py-3 text-center text-white backdrop-blur-sm">
+                  <h3 class="text-lg">Con mis amigos</h3>
+                  <p class="text-sm opacity-90">Comunicadores puertolimonenses</p>
+                </div>
+              </li>
+            </ul>
+
+            <button type="button" data-anterior aria-label="Foto anterior"
+              class="absolute top-1/2 left-3 grid size-11 -translate-y-1/2 place-items-center rounded-full bg-papel/85 text-2xl text-tinta shadow-card backdrop-blur transition hover:scale-110">‹</button>
+            <button type="button" data-siguiente aria-label="Foto siguiente"
+              class="absolute top-1/2 right-3 grid size-11 -translate-y-1/2 place-items-center rounded-full bg-papel/85 text-2xl text-tinta shadow-card backdrop-blur transition hover:scale-110">›</button>
+            <!-- Los puntitos se crean automáticamente desde main.js -->
+            <div class="absolute inset-x-0 bottom-4 flex justify-center gap-2" data-puntos></div>
           </div>
         </div>
       </section>
 
-      <!-- CONOCIMIENTOS -->
-      <section id="conocimientos" aria-labelledby="conocimientos-title">
+      <!-- ===================== CONOCIMIENTOS ===================== -->
+      <section id="conocimientos" class="seccion bg-fondo-alt" aria-labelledby="conocimientos-title">
         <div class="wrap">
-          <div class="section-head" data-reveal>
-            <span class="eyebrow"
-              ><svg viewBox="0 0 24 24" fill="#C9457C" aria-hidden="true">
-                <path
-                  d="M12 21s-7-4.35-9.5-8.5C.5 8.5 3 4 7 4c2 0 4 1.2 5 3 1-1.8 3-3 5-3 4 0 6.5 4.5 4.5 8.5C19 16.65 12 21 12 21z"
-                /></svg
-              >Mis conocimientos</span
-            >
-            <h2 id="conocimientos-title">Lo que sé hacer hoy</h2>
-            <p>
+          <div class="mb-14 max-w-[60ch]" data-reveal>
+            <span class="eyebrow">
+              <svg aria-hidden="true"><use href="#corazon" /></svg>Mis conocimientos
+            </span>
+            <h2 id="conocimientos-title" class="titulo-seccion">Lo que sé hacer hoy</h2>
+            <p class="mt-4 text-tinta-suave">
               Herramientas y lenguajes que uso para construir cosas como este
               mismo portafolio.
             </p>
           </div>
 
-          <div class="active-layout">
-            <!--
-        TAG-CLOUD DE CONOCIMIENTOS TÉCNICOS
-        Para agregar/quitar uno: copia o borra un <li> completo.
-        El orden no importa, se acomodan solos.
-      -->
-            <ul
-              class="tag-cloud"
-              data-reveal
-              aria-label="Conocimientos técnicos"
-            >
-              <li>💻 HTML</li>
-              <li>🎨 CSS</li>
-              <li>⚙️ JavaScript</li>
-              <li>📐 Bootstrap</li>
-              <li>🗄️ Bases de datos</li>
-              <li>🔧 Git &amp; GitHub</li>
+          <div class="grid items-center gap-10 md:grid-cols-2">
+            <!-- Para agregar/quitar uno: copia o borra un <li> completo -->
+            <ul class="flex flex-wrap gap-3" aria-label="Conocimientos técnicos" data-reveal>
+              <li class="rounded-full bg-papel px-5 py-2.5 text-sm font-medium shadow-card">💻 HTML</li>
+              <li class="rounded-full bg-papel px-5 py-2.5 text-sm font-medium shadow-card">🎨 CSS</li>
+              <li class="rounded-full bg-papel px-5 py-2.5 text-sm font-medium shadow-card">🌬️ Tailwind CSS</li>
+              <li class="rounded-full bg-papel px-5 py-2.5 text-sm font-medium shadow-card">⚙️ JavaScript</li>
+              <li class="rounded-full bg-papel px-5 py-2.5 text-sm font-medium shadow-card">⚡ Vite</li>
+              <li class="rounded-full bg-papel px-5 py-2.5 text-sm font-medium shadow-card">📐 Bootstrap</li>
+              <li class="rounded-full bg-papel px-5 py-2.5 text-sm font-medium shadow-card">🗄️ Bases de datos</li>
+              <li class="rounded-full bg-papel px-5 py-2.5 text-sm font-medium shadow-card">🔧 Git &amp; GitHub</li>
             </ul>
-            <article class="active-note" data-reveal>
-              <h3>Sigo aprendiendo cada día</h3>
-              <p>
-                Este mismo portafolio es un ejemplo de lo que voy aprendiendo en
-                la universidad: HTML y CSS le dan estructura y estilo, mientras
-                JavaScript le da los pequeños detalles interactivos.
+            <article class="rounded-[40px] bg-rosa-600 p-9 text-white shadow-suave" data-reveal>
+              <h3 class="mb-3 text-2xl">Sigo aprendiendo cada día</h3>
+              <p class="opacity-90">
+                Este portafolio es un ejemplo de lo que voy aprendiendo: HTML le
+                da estructura, Tailwind CSS le da estilo, JavaScript le da los
+                detalles interactivos y Vite lo empaqueta para publicarlo en
+                internet.
               </p>
             </article>
           </div>
         </div>
       </section>
 
-      <!-- FE Y MUSICA -->
-      <section id="fe-musica" aria-labelledby="fe-musica-title">
+      <!-- ===================== FE Y MÚSICA ===================== -->
+      <section id="fe-musica" class="seccion" aria-labelledby="fe-musica-title">
         <div class="wrap">
-          <div class="faith-wrap" data-reveal>
+          <div
+            class="grid items-center gap-10 rounded-[40px] bg-linear-135 from-vino to-[#5c3a45] px-7 py-10 text-rosa-50 md:grid-cols-2 md:px-12 md:py-16 dark:from-[#2c2025] dark:to-[#432b35]"
+            data-reveal
+          >
             <div>
-              <span class="eyebrow"
-                ><svg viewBox="0 0 24 24" fill="#F1C77E" aria-hidden="true">
-                  <path
-                    d="M12 21s-7-4.35-9.5-8.5C.5 8.5 3 4 7 4c2 0 4 1.2 5 3 1-1.8 3-3 5-3 4 0 6.5 4.5 4.5 8.5C19 16.65 12 21 12 21z"
-                  /></svg
-                >Fe &amp; música</span
-              >
-              <h2 id="fe-musica-title">Lo que llena mi corazón</h2>
-              <ul class="faith-list">
-                <li><span class="dot"></span>Escuchar música de adoración</li>
-                <li><span class="dot"></span>Ir a la iglesia</li>
-                <li><span class="dot"></span>Orar</li>
-                <li><span class="dot"></span>Escuchar música</li>
-                <li><span class="dot"></span>Leer la Biblia</li>
+              <span class="eyebrow text-dorado">
+                <svg class="!fill-dorado" aria-hidden="true"><use href="#corazon" /></svg>Fe &amp; música
+              </span>
+              <h2 id="fe-musica-title" class="text-3xl text-white md:text-4xl">Lo que llena mi corazón</h2>
+              <ul class="mt-5 flex flex-col gap-3.5">
+                <li class="flex items-center gap-3"><span class="size-2 shrink-0 rounded-full bg-dorado"></span>Escuchar música de adoración</li>
+                <li class="flex items-center gap-3"><span class="size-2 shrink-0 rounded-full bg-dorado"></span>Ir a la iglesia</li>
+                <li class="flex items-center gap-3"><span class="size-2 shrink-0 rounded-full bg-dorado"></span>Orar</li>
+                <li class="flex items-center gap-3"><span class="size-2 shrink-0 rounded-full bg-dorado"></span>Escuchar música</li>
+                <li class="flex items-center gap-3"><span class="size-2 shrink-0 rounded-full bg-dorado"></span>Leer la Biblia</li>
               </ul>
             </div>
-            <blockquote>
+            <blockquote class="border-l-[3px] border-dorado pl-5 font-titulo text-2xl italic">
               Mi libro favorito
-              <footer>— La Biblia</footer>
+              <footer class="mt-3 font-sans text-sm font-semibold not-italic text-dorado">— La Biblia</footer>
             </blockquote>
           </div>
         </div>
       </section>
 
-      <!-- TIEMPO LIBRE -->
-      <section
-        id="tiempo-libre"
-        class="section-tint"
-        aria-labelledby="tiempo-libre-title"
-      >
+      <!-- ===================== TIEMPO LIBRE ===================== -->
+      <section id="tiempo-libre" class="seccion bg-fondo-alt" aria-labelledby="tiempo-libre-title">
         <div class="wrap">
-          <div class="section-head" data-reveal>
-            <span class="eyebrow"
-              ><svg viewBox="0 0 24 24" fill="#C9457C" aria-hidden="true">
-                <path
-                  d="M12 21s-7-4.35-9.5-8.5C.5 8.5 3 4 7 4c2 0 4 1.2 5 3 1-1.8 3-3 5-3 4 0 6.5 4.5 4.5 8.5C19 16.65 12 21 12 21z"
-                /></svg
-              >Tiempo libre</span
-            >
-            <h2 id="tiempo-libre-title">Así disfruto mis días</h2>
+          <div class="mb-14 max-w-[60ch]" data-reveal>
+            <span class="eyebrow">
+              <svg aria-hidden="true"><use href="#corazon" /></svg>Tiempo libre
+            </span>
+            <h2 id="tiempo-libre-title" class="titulo-seccion">Así disfruto mis días</h2>
           </div>
 
-          <ul class="freetime-grid" data-reveal>
-            <li class="freetime-card highlight">
-              <div class="ico">🦜</div>
-              <h3></h3>
-              <p>Ayudar a mis padres en el negocio.</p>
+          <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3" data-reveal>
+            <li class="rounded-3xl bg-rosa-600 p-6 text-white shadow-card">
+              <div class="text-3xl" aria-hidden="true">🦜</div>
+              <h3 class="mt-2.5 text-base">Negocio familiar</h3>
+              <p class="mt-1 text-sm opacity-85">Ayudar a mis padres en el negocio.</p>
             </li>
-            <li class="freetime-card">
-              <div class="ico">🍳</div>
-              <h3>Cocinar</h3>
-              <p>Cocino, incluso en la iglesia, para compartir con otros.</p>
+            <li class="card p-6">
+              <div class="text-3xl" aria-hidden="true">🍳</div>
+              <h3 class="mt-2.5 text-base">Cocinar</h3>
+              <p class="mt-1 text-sm text-tinta-suave">Cocino, incluso en la iglesia, para compartir con otros.</p>
             </li>
-            <li class="freetime-card">
-              <div class="ico">📚</div>
-              <h3>Enseñar</h3>
-              <p>Enseño a jóvenes, algo que disfruto profundamente.</p>
+            <li class="card p-6">
+              <div class="text-3xl" aria-hidden="true">📚</div>
+              <h3 class="mt-2.5 text-base">Enseñar</h3>
+              <p class="mt-1 text-sm text-tinta-suave">Enseño a jóvenes, algo que disfruto profundamente.</p>
             </li>
-            <li class="freetime-card">
-              <div class="ico">😴</div>
-              <h3>Descansar</h3>
-              <p>Un buen descanso siempre es bienvenido.</p>
+            <li class="card p-6">
+              <div class="text-3xl" aria-hidden="true">😴</div>
+              <h3 class="mt-2.5 text-base">Descansar</h3>
+              <p class="mt-1 text-sm text-tinta-suave">Un buen descanso siempre es bienvenido.</p>
             </li>
-            <li class="freetime-card">
-              <div class="ico">🌊</div>
-              <h3>Ir al río</h3>
-              <p>Uno de mis lugares favoritos para desconectar.</p>
+            <li class="card p-6">
+              <div class="text-3xl" aria-hidden="true">🌊</div>
+              <h3 class="mt-2.5 text-base">Ir al río</h3>
+              <p class="mt-1 text-sm text-tinta-suave">Uno de mis lugares favoritos para desconectar.</p>
             </li>
-            <li class="freetime-card">
-              <div class="ico">🏠</div>
-              <h3>Quedarme en casa</h3>
-              <p>A veces lo mejor es simplemente estar en casa.</p>
+            <li class="card p-6">
+              <div class="text-3xl" aria-hidden="true">🏠</div>
+              <h3 class="mt-2.5 text-base">Quedarme en casa</h3>
+              <p class="mt-1 text-sm text-tinta-suave">A veces lo mejor es simplemente estar en casa.</p>
             </li>
           </ul>
         </div>
       </section>
 
-      <!-- MUJERES QUE INSPIRAN MI FE -->
-      <section
-        id="inspiracion-fe"
-        class="section-tint"
-        aria-labelledby="inspiracion-fe-title"
-      >
-        <div class="wrap">
-          <div class="section-head" data-reveal>
-            <span class="eyebrow"
-              ><svg viewBox="0 0 24 24" fill="#C9457C" aria-hidden="true">
-                <path
-                  d="M12 21s-7-4.35-9.5-8.5C.5 8.5 3 4 7 4c2 0 4 1.2 5 3 1-1.8 3-3 5-3 4 0 6.5 4.5 4.5 8.5C19 16.65 12 21 12 21z"
-                /></svg
-              >Fe &amp; música</span
-            >
-            <h2 id="inspiracion-fe-title">Una Mujer que inspira mi caminar</h2>
+      <!-- ===================== INSPIRACIÓN ===================== -->
+      <section id="inspiracion" class="seccion" aria-labelledby="inspiracion-title">
+        <div class="wrap grid items-center gap-10 md:grid-cols-[0.8fr_1.2fr]">
+          <div data-reveal>
+            <span class="eyebrow">
+              <svg aria-hidden="true"><use href="#corazon" /></svg>Inspiración
+            </span>
+            <h2 id="inspiracion-title" class="titulo-seccion">Una mujer que inspira mi caminar</h2>
+            <h3 class="mt-6 text-xl">Hna. María Luz de Galvis</h3>
+            <p class="mt-2 text-tinta-suave">
+              Admiro mucho su disciplina para la oración y su dedicación al
+              servicio de Dios. Sus enseñanzas han sido de bendición para mi
+              vida y espero que este mensaje también pueda serlo para ti.
+            </p>
           </div>
-
-          <div class="video-media-grid">
-            <!-- Predicación -->
-            <div class="video-group" data-reveal>
-              <h3>Hna. María Luz de Galvis</h3>
-              <p class="video-caption">
-                Admiro mucho su disciplina para la oración y su dedicación al
-                servicio de Dios. Sus enseñanzas han sido de bendición para mi
-                vida y espero que este mensaje también pueda serlo para ti.
-              </p>
-              <div class="video-card" data-reveal>
-                <div class="video-frame">
-                  <iframe
-                    src="https://www.youtube.com/embed/ApEB9Ko5nEI?si=M8JQqy3v_93weL12"
-                    title="Predicación de la hermana María Luz de Galvis"
-                    frameborder="0"
-                    allow="
-                      accelerometer;
-                      autoplay;
-                      clipboard-write;
-                      encrypted-media;
-                      gyroscope;
-                      picture-in-picture;
-                      web-share;
-                    "
-                    referrerpolicy="strict-origin-when-cross-origin"
-                    allowfullscreen
-                  ></iframe>
-                </div>
-              </div>
-            </div>
+          <div class="aspect-video overflow-hidden rounded-[40px] bg-vino shadow-suave" data-reveal>
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/ApEB9Ko5nEI"
+              title="Predicación de la hermana María Luz de Galvis"
+              loading="lazy"
+              allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen
+              class="size-full border-0"
+            ></iframe>
           </div>
         </div>
       </section>
-      <!-- CONTACTO -->
-      <section id="contacto" aria-labelledby="contacto-title">
+
+      <!-- ===================== CONTACTO ===================== -->
+      <section id="contacto" class="pb-20" aria-labelledby="contacto-title">
         <div class="wrap">
-          <div class="contact" data-reveal>
-            <h2 id="contacto-title">¿Tienes preguntas?</h2>
-            <p>
+          <div
+            class="flex flex-col items-center gap-6 rounded-[40px] bg-rosa-700 px-6 py-16 text-center text-rosa-50 sm:px-10"
+            data-reveal
+          >
+            <h2 id="contacto-title" class="text-3xl text-white md:text-4xl">¿Tienes preguntas?</h2>
+            <p class="max-w-[50ch] opacity-90">
               Gracias por conocer un poco más sobre mí. Si quieres conectar o
               conversar, no dudes en escribirme.
             </p>
-            <div class="contact-links">
+            <div class="flex flex-wrap justify-center gap-4">
               <a
-                class="btn btn-primary"
+                class="btn bg-white text-rosa-700 shadow-suave"
                 href="https://mail.google.com/mail/?view=cm&fs=1&to=ruuuthestefany@gmail.com&su=Contacto%20desde%20tu%20web"
                 target="_blank"
                 rel="noopener noreferrer"
                 >Escríbeme un correo</a
               >
-              <a class="btn btn-ghost" href="#inicio">Volver arriba</a>
+              <a class="btn border-[1.5px] border-white/50 text-white hover:bg-white/10" href="#inicio">Volver arriba</a>
             </div>
           </div>
         </div>
       </section>
     </main>
 
-    <footer class="site-footer">
-      <p>
-        © <span id="year"></span> Ruth Estefany Briones Moreira · Hecho con 🌸
-      </p>
+    <footer class="px-6 py-9 text-center text-sm text-tinta-suave">
+      <p>© <span id="anio"></span> Ruth Estefany Briones Moreira · Hecho con 🌸, Vite y Tailwind</p>
     </footer>
-
-    <!-- Bootstrap JS: necesario para que funcione el carrusel de la Galería -->
-    <script
-      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
-      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
-      crossorigin="anonymous"
-    ></script>
-
-    <script src="codigo.js"></script>
-    <script src="animaciones.js"></script>
-
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <!-- Carga SweetAlert2 (alertas bonitas). Da acceso a Swal.fire() -->
-
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
-    <!-- Carga Chart.js (gráficas). Da acceso a new Chart() -->
-
-    <script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
-    <!-- JS de Toastify (notificaciones). Da acceso a Toastify() -->
   </body>
 </html>
