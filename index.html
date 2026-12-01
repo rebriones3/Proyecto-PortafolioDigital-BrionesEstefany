@@ -168,18 +168,19 @@
           </div>
 
           <figure class="relative mx-auto h-[380px] w-[300px] max-md:-order-1 sm:w-[320px]">
+            <!-- La "bola" de color va detrás; la foto (sin fondo) se sale por arriba -->
             <div
-              class="size-full overflow-hidden rounded-[60%_40%_55%_45%/55%_45%_55%_45%] bg-linear-160 from-rosa-200 via-rosa-300 to-dorado shadow-suave"
-            >
-              <img
-                src="/img/estefi.webp"
-                alt="Ruth Estefany Briones sonriendo, con cabello suelto"
-                width="900"
-                height="1069"
-                fetchpriority="high"
-                class="size-full object-cover"
-              />
-            </div>
+              class="absolute inset-0 rounded-[60%_40%_55%_45%/55%_45%_55%_45%] bg-linear-160 from-rosa-200 via-rosa-300 to-dorado shadow-suave"
+              aria-hidden="true"
+            ></div>
+            <img
+              src="/img/estefi.webp"
+              alt="Ruth Estefany Briones sonriendo, con cabello suelto"
+              width="900"
+              height="1069"
+              fetchpriority="high"
+              class="absolute bottom-0 left-1/2 h-[112%] w-auto max-w-none -translate-x-1/2 object-contain drop-shadow-xl"
+            />
             <figcaption
               class="absolute -right-2 -bottom-3 rounded-full bg-papel px-4 py-2.5 text-sm font-semibold shadow-suave"
             >
