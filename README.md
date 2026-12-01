@@ -20,7 +20,7 @@ npm run imagenes   # convierte fotos de /originales a WebP liviano en /public/im
 | `src/main.js` | Menú, modo oscuro, carrusel y animaciones |
 | `public/img`, `public/videos` | Fotos y videos que usa la página |
 | `originales/` | Fotos originales pesadas (no se suben a GitHub) |
-| `.github/workflows/deploy.yml` | Publica la página automáticamente en GitHub Pages |
+| Vercel | Publica la página sola en cada `git push` (compila con `npm run build`, carpeta `dist`) |
 
 ## Agregar una foto nueva al carrusel
 
